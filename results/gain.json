@@ -1,0 +1,9 @@
+[
+  {"feedback": 0, "two": 79.68303, "one": 134.8838, "stiffness": 875668.9},
+  {"feedback": 5e-06, "two": 106.1413, "one": 156.0085, "stiffness": 857968.3},
+  {"feedback": 1e-05, "two": 138.3919, "one": 176.6218, "stiffness": 840410.9},
+  {"feedback": 1.5e-05, "two": 160.066, "one": 196.5651, "stiffness": 823083.1},
+  {"feedback": 2e-05, "two": 190.7643, "one": 215.9699, "stiffness": 806047.8},
+  {"feedback": 3e-05, "two": 231.2751, "one": 254.1064, "stiffness": 772985.5},
+  {"feedback": 4e-05, "two": 272.1143, "one": 290.1541, "stiffness": 741403}
+]

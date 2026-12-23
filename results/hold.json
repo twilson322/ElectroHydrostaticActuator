@@ -1,0 +1,16 @@
+[
+  {"lanes": 2, "moment": 500, "seconds": -1, "hottest": 60.03312},
+  {"lanes": 2, "moment": 1000, "seconds": -1, "hottest": 60.09183},
+  {"lanes": 2, "moment": 1500, "seconds": -1, "hottest": 60.22555},
+  {"lanes": 2, "moment": 2000, "seconds": -1, "hottest": 60.47491},
+  {"lanes": 2, "moment": 2500, "seconds": -1, "hottest": 60.88611},
+  {"lanes": 2, "moment": 3000, "seconds": -1, "hottest": 61.50124},
+  {"lanes": 2, "moment": 3500, "seconds": -1, "hottest": 62.37178},
+  {"lanes": 1, "moment": 500, "seconds": -1, "hottest": 60.09172},
+  {"lanes": 1, "moment": 1000, "seconds": -1, "hottest": 60.47474},
+  {"lanes": 1, "moment": 1500, "seconds": -1, "hottest": 61.5011},
+  {"lanes": 1, "moment": 2000, "seconds": -1, "hottest": 63.5656},
+  {"lanes": 1, "moment": 2500, "seconds": -1, "hottest": 71.66658},
+  {"lanes": 1, "moment": 3000, "seconds": -1, "hottest": 83.2692},
+  {"lanes": 1, "moment": 3500, "seconds": -1, "hottest": 89.05402}
+]

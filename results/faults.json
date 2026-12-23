@@ -1,0 +1,10 @@
+[
+  {"fault": "drive loss", "draws": 60, "median": 0.09103447, "worst": 0.2265645, "noticed": 60, "tripped": 60, "other_lost": 0, "seconds": 0.01879774, "slowest": 0.07343356, "median_unwatched": 0.3436238, "worst_unwatched": 0.4467519},
+  {"fault": "runaway", "draws": 60, "median": 0.2320326, "worst": 0.2872295, "noticed": 60, "tripped": 60, "other_lost": 0, "seconds": 0.009530342, "slowest": 0.009962023, "median_unwatched": 11.7093, "worst_unwatched": 41.55114},
+  {"fault": "seized pump", "draws": 60, "median": 0.1130771, "worst": 0.347143, "noticed": 60, "tripped": 60, "other_lost": 0, "seconds": 0.01170539, "slowest": 0.02530642, "median_unwatched": 5.622604, "worst_unwatched": 15.5274},
+  {"fault": "seal leak", "draws": 60, "median": 0.09307482, "worst": 0.1505515, "noticed": 58, "tripped": 58, "other_lost": 0, "seconds": 0.1644152, "slowest": 2.630311, "median_unwatched": 0.09254596, "worst_unwatched": 0.1665682},
+  {"fault": "oil loss", "draws": 60, "median": 0.1166268, "worst": 0.2152154, "noticed": 60, "tripped": 60, "other_lost": 0, "seconds": 10.30542, "slowest": 11.7747, "median_unwatched": 0.02687778, "worst_unwatched": 0.06368605},
+  {"fault": "stuck sensor", "draws": 60, "median": 0.07297322, "worst": 0.1110503, "noticed": 60, "tripped": 0, "other_lost": 0, "seconds": 0, "slowest": 0, "median_unwatched": 0.07297322, "worst_unwatched": 0.1110503},
+  {"fault": "jumping sensor", "draws": 60, "median": 0.1831904, "worst": 0.2365998, "noticed": 60, "tripped": 0, "other_lost": 0, "seconds": 0, "slowest": 0, "median_unwatched": 0.1831904, "worst_unwatched": 0.2365998},
+  {"fault": "drifting sensor", "draws": 60, "median": 0.07467397, "worst": 0.09710877, "noticed": 60, "tripped": 0, "other_lost": 0, "seconds": 0, "slowest": 0, "median_unwatched": 0.07467397, "worst_unwatched": 0.09710877}
+]
