@@ -151,12 +151,12 @@ def runaway_chart(results, span):
     return {
         **line(
             [results.watched["time"][i] for i in span],
-            "Seconds since lane A ran away",
-            "Panel angle, degrees",
+            "Seconds since lane A failed",
+            "Surface angle, degrees",
             [
-                ("Without the check", [results.unwatched["angle"][i] for i in span]),
-                ("With the check", [results.watched["angle"][i] for i in span]),
-                ("Asked for", [results.watched["wanted"][i] for i in span]),
+                ("Without monitoring", [results.unwatched["angle"][i] for i in span]),
+                ("With monitoring", [results.watched["angle"][i] for i in span]),
+                ("Command", [results.watched["wanted"][i] for i in span]),
             ],
             xDigits=1,
             xTicks=[0, 0.4, 0.8, 1.2],
@@ -170,12 +170,12 @@ def faults_table(results):
     return {
         "type": "table",
         "columns": [
-            "What breaks",
-            f"Noticed, of {results.draws}",
+            "Failure",
+            f"Detected, of {results.draws}",
             "Typical time",
             "Longest time",
-            "Panel moves, with the check",
-            "Panel moves, without it",
+            "Surface moves, with monitoring",
+            "Surface moves, without it",
         ],
         "rows": [
             [
@@ -213,15 +213,15 @@ def fight_chart(results):
 def stuck_chart(results, slow):
     return line(
         slow,
-        "How fast the panel swings, times per second",
-        "Motion, 1 means as asked",
+        "Speed of the motion, cycles per second",
+        "Motion, 1 means as commanded",
         [
             (
                 "Both lanes",
                 [pick(respond(results.response, "both", 2), frequency=f)["gain"] for f in slow],
             ),
             (
-                "One lane, the other let go",
+                "One lane, the other moves freely",
                 [pick(respond(results.response, "one", 2), frequency=f)["gain"] for f in slow],
             ),
             (
@@ -240,7 +240,7 @@ def column_chart(results, boosts):
     return line(
         [b / 1e6 for b in boosts],
         "Oil pressure, MPa",
-        "Bounces per second",
+        "Vibrations per second",
         [
             (f"{100 * a:g}% air", [air(results.column, a, b) for b in boosts])
             for a in (0.002, 0.005, 0.02)
@@ -255,8 +255,8 @@ def column_chart(results, boosts):
 def gain_chart(results):
     return line(
         [1e6 * row["feedback"] for row in results.gain],
-        "How much it uses the oil pressure",
-        "How hard it can correct before it shakes",
+        "Gain on the oil pressure",
+        "Highest gain before it vibrates",
         [
             ("Both lanes", [row["two"] for row in results.gain]),
             ("One lane", [row["one"] for row in results.gain]),

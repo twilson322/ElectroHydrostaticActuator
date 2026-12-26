@@ -1,192 +1,192 @@
 {
- "summary": "Two simulated actuators that steer an airplane together, where a broken one is switched off in {runawayMs} ms and the panel moves by only {runawayWorst}°.",
- "coverAlt": "A white control surface with two glass-walled hydraulic actuators, one with an amber motor and one with an ice blue motor, on deep ultramarine",
- "dek": "Airplanes steer with movable panels on their wings and tail. Strong devices called actuators push those panels. Here two of them share one panel, so the airplane can still steer if one breaks. I simulated both, and the check that switches off a broken one before the pilot would notice.",
- "figures": [
-  {
-   "value": "{runawayWorst}°",
-   "label": "the most the panel moved when one motor went out of control, in {draws} tries. Without the check it was up to {runawayFree}°"
-  },
-  {
-   "value": "{runawayMs} ms",
-   "label": "to notice a motor that is out of control. A blink takes more than 100 ms"
-  },
-  {
-   "value": "{fightEven} N",
-   "label": "most force the two actuators waste by pushing against each other. It was {fightAlone} kN before I fixed it"
-  },
-  {
-   "value": "{alarmHours} h",
-   "label": "of rough flying without a single false alarm"
-  }
- ],
- "story": [
-  {
-   "heading": "How One Actuator Works",
-   "text": "A motor turns a small pump. The pump moves oil from one side of a piston to the other, and the oil pushes the rod. Turn the motor faster and the rod moves faster. Turn it backward and the rod comes back."
-  },
-  {
-   "heading": "Why There Are Two",
-   "text": "Both actuators, called lane A and lane B, push the panel together. If one breaks, a valve opens and lets its oil flow freely. The good one can then move the panel and drag the broken one along."
-  },
-  {
-   "heading": "Finding the Broken One",
-   "text": "Each lane checks itself a thousand times a second. Does the motor do what it was told? Does the rod move as far as the oil says it should? If something is wrong for {persistence} ms, the lane switches itself off."
-  },
-  {
-   "heading": "Pushing Equally",
-   "text": "Two sensors never agree exactly. Even a tenth of a millimeter makes two strong actuators push against each other with thousands of newtons. So they compare their oil pressure and adjust until both push the same."
-  },
-  {
-   "heading": "Words to Know",
-   "text": "An actuator turns a signal into motion. A lane is one of the two actuators with its own computer. A runaway is a motor that turns at full power on its own. 1 kN is about the weight of a 100 kg person."
-  }
- ],
- "section": [
-  "One of the two actuators. Its rod moves {stroke} mm and can push with {stall} kN, about the weight of three cars."
- ],
- "sectionLabels": [
-  [
-   "motor",
-   "Motor, up to {motorSpeed} rpm"
+  "summary": "A simulation of two hydraulic actuators that move one flight control surface together. If one fails, it is switched off in {runawayMs} ms and the surface moves by only {runawayWorst}°.",
+  "coverAlt": "A white control surface with two glass-walled hydraulic actuators, one with an amber motor and one with an ice blue motor, on deep ultramarine",
+  "dek": "Airplanes steer with movable surfaces on their wings and tail, and actuators move those surfaces. Here two actuators share one surface, so the airplane can still steer if one fails. I simulated both, together with the monitoring software that switches off a failed one.",
+  "figures": [
+    {
+      "value": "{runawayWorst}°",
+      "label": "the most the surface moved when one motor went out of control, in {draws} tries. Without monitoring it was up to {runawayFree}°"
+    },
+    {
+      "value": "{runawayMs} ms",
+      "label": "to detect a motor that is out of control. A blink takes more than 100 ms"
+    },
+    {
+      "value": "{fightEven} N",
+      "label": "most force the two actuators waste by pushing against each other. It was {fightAlone} kN before I fixed it"
+    },
+    {
+      "value": "{alarmHours} h",
+      "label": "of rough flying without a single false alarm"
+    }
   ],
-  [
-   "pump",
-   "Pump, turns both ways"
+  "story": [
+    {
+      "heading": "How One Actuator Works",
+      "text": "A motor turns a small pump. The pump moves oil from one side of a piston to the other, and the oil pushes the rod. Turn the motor faster and the rod moves faster. Turn it backward and the rod comes back."
+    },
+    {
+      "heading": "Why There Are Two",
+      "text": "Both actuators, called lane A and lane B, push the panel together. If one breaks, a valve opens and lets its oil flow freely. The good one can then move the panel and drag the broken one along."
+    },
+    {
+      "heading": "Detecting a Failure",
+      "text": "Each lane checks itself a thousand times a second. Does the motor follow its command? Does the rod move as far as the oil flow says it should? If something is wrong for {persistence} ms, the lane switches itself off."
+    },
+    {
+      "heading": "Sharing the Load",
+      "text": "Two position sensors never agree exactly. Even a tenth of a millimeter makes two strong actuators push against each other with thousands of newtons. So the lanes compare their oil pressure and adjust until both push equally hard."
+    },
+    {
+      "heading": "Words to Know",
+      "text": "An actuator turns a signal into motion. A lane is one of the two actuators with its own computer. A runaway is a motor that turns at full power on its own. 1 kN is about the weight of a 100 kg person."
+    }
   ],
-  [
-   "manifold",
-   "Valve block"
+  "section": [
+    "One of the two actuators. Its rod moves {stroke} mm and can push with {stall} kN, about the weight of three cars."
   ],
-  [
-   "reservoir",
-   "Reservoir under pressure"
+  "sectionLabels": [
+    [
+      "motor",
+      "Motor, up to {motorSpeed} rpm"
+    ],
+    [
+      "pump",
+      "Pump, turns both ways"
+    ],
+    [
+      "manifold",
+      "Valve block"
+    ],
+    [
+      "reservoir",
+      "Reservoir under pressure"
+    ],
+    [
+      "bypass",
+      "Bypass valve, lets a broken lane move freely"
+    ],
+    [
+      "glass",
+      "Cylinder, drawn as glass"
+    ],
+    [
+      "rod",
+      "Piston and rod"
+    ]
   ],
-  [
-   "bypass",
-   "Bypass valve, lets a broken lane move freely"
+  "results": [
+    {
+      "heading": "One Motor Goes out of Control",
+      "chart": "@runaway",
+      "text": [
+        "At time zero, lane A runs at full power without a command. The monitoring switches it off after {tripMs} ms, and the surface hardly moves.",
+        "Without monitoring, the good lane pushes back as hard as it can. Both are equally strong, so the surface swings away."
+      ]
+    },
+    {
+      "heading": "Eight Kinds of Failure",
+      "chart": "@faults",
+      "text": [
+        "I broke {draws} slightly different actuators in eight ways each. The table shows the largest movement of the panel.",
+        "A few small oil leaks went unnoticed. They were harmless, because a leak moves the panel by {leakFree}° at most. Each lane has two position sensors, and if one breaks it uses the other."
+      ]
+    },
+    {
+      "heading": "How Much the Lanes Work Against Each Other",
+      "chart": "@fight",
+      "text": [
+        "Here {fightDraws} pairs hold still, each with small sensor errors. The worst pair wastes {fightAlone} kN. After equalizing, it is {fightEven} N at most."
+      ]
+    },
+    {
+      "heading": "A Failed Lane Has to Move Freely",
+      "chart": "@stuck",
+      "text": [
+        "With its valve open, a failed lane hardly slows the good one down. If the valve is stuck shut, the good lane has to turn the dead motor through the pump. That is like moving an extra {reflected} tonnes, while the surface itself feels like {surfaceMass} kg."
+      ]
+    },
+    {
+      "heading": "Air in the Oil Makes It Less Stiff",
+      "chart": "@column",
+      "text": [
+        "Oil hardly compresses, but air does. With {airShareHigh}% air in the oil, the surface moves as if it were on a soft spring. Pressurizing the oil to {boost} MPa keeps the bubbles small and the actuator stiff."
+      ]
+    },
+    {
+      "heading": "Avoiding Vibration",
+      "chart": "@gain",
+      "text": [
+        "A controller with too much gain makes the surface vibrate. Using the oil pressure as a second signal lets me about double the gain before that happens. I use less than half of the new limit, to be safe."
+      ]
+    },
+    {
+      "heading": "Heat Is Not a Problem",
+      "chart": "@flight",
+      "text": [
+        "The motor only turns when the panel moves, so little energy is wasted. During a two-hour flight, the oil gets almost as cold as the air outside."
+      ]
+    }
   ],
-  [
-   "glass",
-   "Cylinder, drawn as glass"
+  "log": [
+    {
+      "title": "The Monitoring Switched Off Healthy Lanes",
+      "symptom": "One quick movement switched both lanes off, although nothing had failed.",
+      "cause": "The monitoring compared the motor's speed with the commanded speed. In a quick movement no motor can keep up at once.",
+      "fix": "It now calculates how fast the motor should be from its current and pressure."
+    },
+    {
+      "title": "It Trusted the Wrong Sensor",
+      "symptom": "In one of 60 tries the surface ended up 6° off.",
+      "cause": "A lane used the average of its two sensors. When one drifted, the lane moved the other way, and both sensors looked equally wrong.",
+      "fix": "The lane now also uses the amount of oil that was pumped. That shows which of the two sensors is wrong."
+    },
+    {
+      "title": "The Surface Kept Vibrating",
+      "symptom": "After a gust the surface kept moving by 0.2°.",
+      "cause": "The gain was too high. Friction had hidden it in my first tests.",
+      "fix": "I added the oil pressure to the controller, and I now test the limit with almost no friction."
+    },
+    {
+      "title": "The Simulated Sensors Were Too Good",
+      "symptom": "The two lanes shared the load almost equally in every try.",
+      "cause": "My simulated pressure sensors had no constant offset, but every pressure sensor has one.",
+      "fix": "They now have an offset of up to {pressureError} bar, and the worst case went up to {fightEven} N."
+    }
   ],
-  [
-   "rod",
-   "Piston and rod"
-  ]
- ],
- "results": [
-  {
-   "heading": "One Motor Goes out of Control",
-   "chart": "@runaway",
-   "text": [
-    "At time zero, lane A gets full power that nobody asked for. The check switches it off after {tripMs} ms, and the panel hardly moves.",
-    "Without the check, the good lane pushes back as hard as it can. Both are equally strong, so the panel swings away."
-   ]
-  },
-  {
-   "heading": "Eight Kinds of Failure",
-   "chart": "@faults",
-   "text": [
-    "I broke {draws} slightly different actuators in eight ways each. The table shows the largest movement of the panel.",
-    "A few small oil leaks went unnoticed. They were harmless, because a leak moves the panel by {leakFree}° at most. Each lane has two position sensors, and if one breaks it uses the other."
-   ]
-  },
-  {
-   "heading": "How Much the Two Fight",
-   "chart": "@fight",
-   "text": [
-    "Here {fightDraws} pairs hold still, each with small sensor errors. The worst pair wastes {fightAlone} kN. After equalizing, it is {fightEven} N at most."
-   ]
-  },
-  {
-   "heading": "A Broken Lane Has to Let Go",
-   "chart": "@stuck",
-   "text": [
-    "With its valve open, a broken lane hardly slows the good one down. If the valve is stuck shut, the good lane has to spin the dead motor through the pump. That feels like dragging {reflected} tonnes. The panel itself feels like {surfaceMass} kg."
-   ]
-  },
-  {
-   "heading": "Air Bubbles Make the Oil Springy",
-   "chart": "@column",
-   "text": [
-    "Oil hardly squeezes, but air does. With {airShareHigh}% air in the oil, the panel bounces like on a soft spring. Keeping the oil under {boost} MPa of pressure squeezes the bubbles small and keeps it stiff."
-   ]
-  },
-  {
-   "heading": "Not Too Eager",
-   "chart": "@gain",
-   "text": [
-    "A controller that corrects too hard makes the panel shake. Watching the oil pressure as well lets it correct about twice as hard before that happens. I use less than half of the new limit, to be safe."
-   ]
-  },
-  {
-   "heading": "Heat Is Not a Problem",
-   "chart": "@flight",
-   "text": [
-    "The motor only turns when the panel moves, so little energy is wasted. During a two-hour flight, the oil gets almost as cold as the air outside."
-   ]
-  }
- ],
- "log": [
-  {
-   "title": "The Check Switched Off Healthy Lanes",
-   "symptom": "One quick movement turned both lanes off, with nothing broken.",
-   "cause": "The check compared the motor's speed with the speed asked for. On a quick movement no motor can keep up at once.",
-   "fix": "It now works out how fast the motor should be from its current and pressure."
-  },
-  {
-   "title": "It Ignored the Good Sensor",
-   "symptom": "In one of 60 tries the panel ended up 6° off.",
-   "cause": "A lane used the average of its two sensors. When one drifted, the lane moved the other way, and both sensors looked equally wrong.",
-   "fix": "The lane now also checks how much oil was pumped. That shows which of the two sensors is wrong."
-  },
-  {
-   "title": "The Panel Would Not Stop Shaking",
-   "symptom": "After a gust the panel kept swinging by 0.2°.",
-   "cause": "The controller corrected too hard. Friction had hidden it in my first tests.",
-   "fix": "I added the oil pressure to the controller, and I now look for the limit with almost no friction."
-  },
-  {
-   "title": "The Result Was Too Good",
-   "symptom": "The two lanes shared the load almost equally in every try.",
-   "cause": "My simulated pressure sensors had no fixed error, but every pressure sensor has one.",
-   "fix": "They are now off by up to {pressureError} bar, and the worst case went up to {fightEven} N."
-  }
- ],
- "testIntro": "{testCount} automated checks run in under {testSeconds} s. These are the main ones.",
- "tests": [
-  "The oil's stiffness matches how much it shrinks under pressure.",
-  "No oil appears or disappears, and leaked oil is accounted for.",
-  "The panel bounces at the frequency the formula gives.",
-  "Without friction, all electrical energy that is not lost as heat arrives at the rod.",
-  "Top speed and strongest push match simple formulas.",
-  "Smaller time steps give the same motion.",
-  "Dangerous failures are caught in both lanes, in hot and cold oil.",
-  "The broken sensor is always the one that is ignored.",
-  "Heat going in equals heat going out once it settles."
- ],
- "notes": [
-  {
-   "heading": "Where the Numbers Come From",
-   "text": "A script reads every number on this page from saved simulation results. The sizes and limits are my own assumptions for a small panel, not a product."
-  },
-  {
-   "heading": "What Is Left Out",
-   "text": "The panel and wing do not bend. A rod stuck inside its cylinder would block the panel, and a second actuator cannot fix that."
-  },
-  {
-   "heading": "How It Runs",
-   "text": "The simulation takes 40,000 steps for every second of flight. Heat changes slowly, so it has its own simpler model."
-  },
-  {
-   "heading": "References",
-   "text": "Merritt (1967), Hydraulic Control Systems. Maré (2017), Aerospace Actuators 2."
-  }
- ],
- "run": "cmake -S engine -B build\ncmake --build build\n./build/eha_tests\n./build/act --fault runaway               # break one lane\n./build/act --fault runaway --unwatched   # without the monitor\n./build/study                             # every study, about a quarter of an hour, or name one\n\n# Then, for this page's data\npython3 tools/export_web_data.py <site page folder> <site projects.json>",
- "reactIntro": "You are the safety check. The panel follows the pilot, and within a few seconds one actuator breaks. Switch off the broken one before the panel is out of control. The simulation runs live in your browser.",
- "reactNote": "The broken actuator pushes the panel away, and the good one pushes back. The green line shows the same failure handled by the computer. If you switch off the good one, only the broken one is left.",
- "fightIntro": "Both actuators hold the panel still. Give their position sensors a tiny error, about as thick as a sheet of paper, and they start to fight each other. Then switch on Equalized and watch them share the load.",
- "fightNote": "Each actuator trusts its own sensor and thinks it is in the right place. When equalized, they compare how hard they push and move slightly until both push the same."
+  "testIntro": "{testCount} automated checks run in under {testSeconds} s. These are the main ones.",
+  "tests": [
+    "The oil's stiffness matches how much it shrinks under pressure.",
+    "No oil appears or disappears, and leaked oil is accounted for.",
+    "The panel bounces at the frequency the formula gives.",
+    "Without friction, all electrical energy that is not lost as heat arrives at the rod.",
+    "Top speed and strongest push match simple formulas.",
+    "Smaller time steps give the same motion.",
+    "Dangerous failures are caught in both lanes, in hot and cold oil.",
+    "The broken sensor is always the one that is ignored.",
+    "Heat going in equals heat going out once it settles."
+  ],
+  "notes": [
+    {
+      "heading": "Where the Numbers Come From",
+      "text": "A script reads every number on this page from saved simulation results. The sizes and limits are my own assumptions for a small panel, not a product."
+    },
+    {
+      "heading": "What Is Left Out",
+      "text": "The panel and wing do not bend. A rod stuck inside its cylinder would block the panel, and a second actuator cannot fix that."
+    },
+    {
+      "heading": "How It Runs",
+      "text": "The simulation takes 40,000 steps for every second of flight. Heat changes slowly, so it has its own simpler model."
+    },
+    {
+      "heading": "References",
+      "text": "Merritt (1967), Hydraulic Control Systems. Maré (2017), Aerospace Actuators 2."
+    }
+  ],
+  "run": "cmake -S engine -B build\ncmake --build build\n./build/eha_tests\n./build/act --fault runaway               # break one lane\n./build/act --fault runaway --unwatched   # without the monitor\n./build/study                             # every study, about a quarter of an hour, or name one\n\n# Then, for this page's data\npython3 tools/export_web_data.py <site page folder> <site projects.json>",
+  "reactIntro": "You are the monitoring system. The surface follows the pilot, and within a few seconds one actuator fails. Switch off the failed one before the surface is out of control. The simulation runs live in your browser.",
+  "reactNote": "The broken actuator pushes the panel away, and the good one pushes back. The green line shows the same failure handled by the computer. If you switch off the good one, only the broken one is left.",
+  "fightIntro": "Both actuators hold the surface still. Give their position sensors a tiny error, about as thick as a sheet of paper, and they start to push against each other. Then switch on Equalized and watch them share the load.",
+  "fightNote": "Each actuator trusts its own sensor and thinks it is in the right place. When equalized, they compare how hard they push and move slightly until both push the same."
 }
