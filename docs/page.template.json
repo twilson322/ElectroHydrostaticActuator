@@ -139,7 +139,7 @@
    "title": "It Ignored the Good Sensor",
    "symptom": "In one of 60 tries the panel ended up 6° off.",
    "cause": "A lane used the average of its two sensors. When one drifted, the lane moved the other way, and both sensors looked equally wrong.",
-   "fix": "The lane now also checks how much oil was pumped. That shows which sensor is lying."
+   "fix": "The lane now also checks how much oil was pumped. That shows which of the two sensors is wrong."
   },
   {
    "title": "The Panel Would Not Stop Shaking",
@@ -149,8 +149,8 @@
   },
   {
    "title": "The Result Was Too Good",
-   "symptom": "The two lanes shared the load almost perfectly in every try.",
-   "cause": "My simulated pressure sensors had no fixed error, which no sensor in the world can claim.",
+   "symptom": "The two lanes shared the load almost equally in every try.",
+   "cause": "My simulated pressure sensors had no fixed error, but every pressure sensor has one.",
    "fix": "They are now off by up to {pressureError} bar, and the worst case went up to {fightEven} N."
   }
  ],
